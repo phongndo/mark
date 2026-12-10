@@ -35,8 +35,10 @@ jobs:
       - name: Install cargo-audit
         run: cargo install cargo-audit --version 0.22.2 --locked
 
+      # Vulnerabilities always fail. Yanked and unmaintained crates are only
+      # reported: they are rarely urgent, and would fail this every day.
       - name: Audit dependencies
-        run: cargo audit --deny warnings
+        run: cargo audit --deny unsound
 
   rust-analyzer:
     name: Rust analyzer diagnostics
